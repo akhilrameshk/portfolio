@@ -46,6 +46,37 @@ import DnsIcon from '@mui/icons-material/Dns';
 import CloudIcon from '@mui/icons-material/Cloud';
 import Brightness4Icon from '@mui/icons-material/Brightness4';
 import Brightness7Icon from '@mui/icons-material/Brightness7';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+
+// --- TYPES ---
+export interface SkillCategory {
+  title: string;
+  color: string;
+  icon: React.ReactNode;
+  skills: string[];
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+  achievements: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  statusBadge?: 'Live' | 'Vercel Preview';
+  description: string;
+  tech: string[];
+  challenge: string;
+  solution: string;
+  liveUrl?: string;
+  previewUrl?: string;
+  githubUrl?: string;
+}
 
 // --- COLOR MODE CONTEXT & PROVIDER ---
 const ColorModeContext = createContext({
@@ -56,7 +87,7 @@ const ColorModeContext = createContext({
 const useColorMode = () => useContext(ColorModeContext);
 
 // --- DATA DEFINITIONS ---
-export const skillCategories = [
+export const skillCategories: SkillCategory[] = [
   {
     title: 'Frontend Architecture',
     color: '#3b82f6',
@@ -83,12 +114,24 @@ export const skillCategories = [
   },
 ];
 
-export const workExperience = [
+export const workExperience: ExperienceItem[] = [
+  {
+    role: 'Full Stack Developer',
+    company: 'Agnik Tech Solutions',
+    period: 'Oct 2026 – Present',
+    description:
+      'Developing custom full-stack web applications, tourism booking portals, and SEO-optimized business platforms using Next.js, React, TypeScript, and MongoDB.',
+    achievements: [
+      'Architected and deployed live production platforms with clean component systems, fast Core Web Vitals, and structured technical SEO.',
+      'Built end-to-end client workflows including admin management dashboards, booking/inquiry pipelines, and cloud deployments on Vercel.',
+    ],
+  },
   {
     role: 'Senior Full Stack Developer / Team Lead',
     company: 'Xminds, Technopark',
-    period: 'Sep 2018 – Present',
-    description: 'Leading a cross-functional team of developers across multiple enterprise applications, owning sprint cycles, architecture design, and end-to-end delivery.',
+    period: 'Sep 2018 – Sep 2026',
+    description:
+      'Led a cross-functional team of developers across multiple enterprise applications, owning sprint cycles, architecture design, and end-to-end delivery.',
     achievements: [
       'Boosted Core Web Vitals performance by 40% and reduced API latency by 35% through strategic server-side rendering and indexing.',
       'Engineered and directed 15+ third-party system integrations including secure payment gateways.',
@@ -99,7 +142,8 @@ export const workExperience = [
     role: 'Senior Software Engineer',
     company: 'Cordova Cloud Solutions',
     period: 'Apr 2016 – Aug 2018',
-    description: 'Spearheaded the development and deployment of hybrid cross-platform mobile and web applications using modern JavaScript frameworks.',
+    description:
+      'Spearheaded the development and deployment of hybrid cross-platform mobile and web applications using modern JavaScript frameworks.',
     achievements: [
       'Built scalable RESTful backend services utilizing Node.js, Express, and MongoDB.',
       'Enhanced client retention by 25% through optimized responsive UIs and robust state management.',
@@ -125,12 +169,27 @@ export const workExperience = [
   },
 ];
 
-export const mainEnterpriseProjects = [
+export const mainEnterpriseProjects: ProjectItem[] = [
+  {
+    id: 'p0',
+    title: 'Alleppey Mermaid Houseboats',
+    category: 'Tourism & Backwater Booking',
+    statusBadge: 'Live',
+    description:
+      'Production backwater cruise and houseboat booking platform in Alappuzha featuring multi-bedroom houseboats, shikara rides, kayaking, and instant enquiry flows.',
+    tech: ['Next.js', 'React.js', 'TypeScript', 'MongoDB', 'Material UI'],
+    challenge:
+      'Presenting multiple boat categories, cruise durations, and direct mobile enquiries cleanly for domestic and international travelers.',
+    solution:
+      'Built structured boat listings, fast mobile-first UI, and direct WhatsApp/enquiry workflows with technical SEO.',
+    liveUrl: 'https://alleppeymermaidhouseboats.com/',
+  },
   {
     id: 'p1',
     title: 'Pixovo - Learning Management System',
     category: 'Enterprise LMS',
-    description: 'Architected scalable education platform featuring multi-tier course management, automated quiz/assignment grading, and subscription billing.',
+    description:
+      'Architected scalable education platform featuring multi-tier course management, automated quiz/assignment grading, and subscription billing.',
     tech: ['React.js', 'Node.js', 'NestJS', 'MongoDB', 'Stripe', 'AWS'],
     challenge: 'Handling high-concurrency quiz submission spikes and real-time evaluation processing.',
     solution: 'Implemented asynchronous job queues alongside Redis caching layers.',
@@ -139,7 +198,8 @@ export const mainEnterpriseProjects = [
     id: 'p2',
     title: 'Comeonda - Interactive Gaming & Event Platform',
     category: 'Real-Time Engagement',
-    description: 'Engineered real-time engagement engine featuring live quiz modules and event gamification with sub-second synchronization.',
+    description:
+      'Engineered real-time engagement engine featuring live quiz modules and event gamification with sub-second synchronization.',
     tech: ['React.js', 'Node.js', 'WebSockets', 'Redis', 'MongoDB'],
     challenge: 'Maintaining sub-second state broadcasts across tens of thousands of concurrent users.',
     solution: 'Utilized WebSocket clustering backed by Redis Pub/Sub channels.',
@@ -148,7 +208,8 @@ export const mainEnterpriseProjects = [
     id: 'p3',
     title: 'Datazoom - Enterprise Business Analytics Dashboard',
     category: 'BI & Analytics',
-    description: 'Designed executive BI dashboard with aggregated reporting, metric visualizations, and workflow insights.',
+    description:
+      'Designed executive BI dashboard with aggregated reporting, metric visualizations, and workflow insights.',
     tech: ['Angular', 'TypeScript', 'Node.js', 'PostgreSQL', 'Chart.js'],
     challenge: 'Rendering large multi-variable datasets smoothly without UI thread blocking.',
     solution: 'Implemented virtual scrolling, backend pagination, and indexed aggregation queries.',
@@ -157,29 +218,88 @@ export const mainEnterpriseProjects = [
     id: 'p4',
     title: 'Isentia - Corporate Expense & Workflow System',
     category: 'Enterprise Automation',
-    description: 'Built automated expense reconciliation engine managing compliance rules and multi-stage approval hierarchies.',
+    description:
+      'Built automated expense reconciliation engine managing compliance rules and multi-stage approval hierarchies.',
     tech: ['React.js', 'Express.js', 'MongoDB', 'REST APIs'],
     challenge: 'Managing complex conditional multi-level approval hierarchies.',
     solution: 'Designed a dynamic finite state machine (FSM) engine storing transitions safely in MongoDB.',
   },
 ];
 
-export const personalProjects = [
+export const personalProjects: ProjectItem[] = [
   {
     id: 'side1',
+    title: 'Agnik Tech Web Platform',
+    category: 'Web Application & SEO',
+    statusBadge: 'Live',
+    description:
+      'Full-stack web platform built with Next.js, TypeScript, and Material UI, focusing on fast page loads, responsive UI components, and search visibility.',
+    tech: ['Next.js', 'React.js', 'TypeScript', 'Material UI', 'SEO', 'Vercel'],
+    challenge:
+      'Structuring service pages, Core Web Vitals optimization, and search engine indexing cleanly across devices.',
+    solution:
+      'Engineered modular Next.js App Router views with responsive layouts, schema markup, and optimized assets.',
+    liveUrl: 'https://agniktech.com/',
+  },
+  {
+    id: 'side2',
+    title: 'Fluffy Bloom',
+    category: 'E-Commerce & Storefront',
+    statusBadge: 'Vercel Preview',
+    description:
+      'Modern storefront and product catalog web application deployed on Vercel for previewing product listings, UI interactions, and store workflows.',
+    tech: ['Next.js', 'React.js', 'TypeScript', 'MongoDB', 'Material UI', 'Vercel'],
+    challenge:
+      'Building a smooth product browsing experience alongside structured catalog updates prior to production launch.',
+    solution:
+      'Implemented modular product grids, structured API routes, and continuous Vercel preview deployments.',
+    previewUrl: 'https://fluffybloom.vercel.app/',
+  },
+  {
+    id: 'side3',
+    title: 'Event Management Platform',
+    category: 'Event Management & Booking',
+    statusBadge: 'Vercel Preview',
+    description:
+      'Event management web application deployed on Vercel featuring event showcases, package details, and inquiry/management flows.',
+    tech: ['Next.js', 'TypeScript', 'MongoDB', 'Material UI', 'Vercel'],
+    challenge:
+      'Organizing dynamic event categories, packages, and client inquiry requests in a clean responsive interface.',
+    solution:
+      'Built reusable event sections and dynamic views backed by Next.js App Router and MongoDB.',
+    previewUrl: 'https://event-management-lac-iota.vercel.app/',
+  },
+  {
+    id: 'side4',
+    title: 'School Alumni Portal',
+    category: 'Community & Event Portal',
+    statusBadge: 'Vercel Preview',
+    description:
+      'Alumni and association web portal deployed on Vercel for member updates, event coordination, and community engagement.',
+    tech: ['Next.js', 'TypeScript', 'MongoDB', 'Material UI', 'Vercel'],
+    challenge:
+      'Supporting member/event workflows and structured announcements in an accessible mobile-first web app.',
+    solution:
+      'Developed modular portal pages, clean navigation, and Vercel staging previews.',
+    previewUrl: 'https://school-alumni-portal-phi.vercel.app/',
+  },
+  {
+    id: 'side5',
     title: 'Kayal Vista',
     category: 'Booking & Tourism Platform',
-    description: 'Full-stack backwater cruise & houseboat booking platform built with Next.js App Router, custom REST APIs, and MongoDB.',
+    description:
+      'Full-stack backwater cruise & houseboat booking platform built with Next.js App Router, custom REST APIs, and MongoDB.',
     tech: ['Next.js 14', 'TypeScript', 'Node.js', 'MongoDB', 'Material UI', 'Vercel'],
     githubUrl: 'https://github.com/akhilrameshk/kayal-vista',
     challenge: 'Preventing double-booking risks and dynamic availability state changes during peak seasons.',
     solution: 'Designed MongoDB transactional atomic updates paired with Next.js Server Actions.',
   },
   {
-    id: 'side2',
+    id: 'side6',
     title: 'Cricksy Platform',
     category: 'Sports Information Engine',
-    description: 'TypeScript-based sports information platform managing full-stack architecture from dynamic MongoDB schemas to custom UI views.',
+    description:
+      'TypeScript-based sports information platform managing full-stack architecture from dynamic MongoDB schemas to custom UI views.',
     tech: ['Next.js', 'React.js', 'Node.js', 'MongoDB', 'TypeScript', 'GraphQL'],
     githubUrl: 'https://github.com/akhilrameshk/Cricksy',
     challenge: 'Streaming real-time score updates without exhausting backend API throughput limits.',
@@ -187,12 +307,250 @@ export const personalProjects = [
   },
 ];
 
+// --- REUSABLE PROJECT CARD ---
+function ProjectCard({
+  project,
+  isDark,
+  accentColor,
+  borderColor,
+}: {
+  project: ProjectItem;
+  isDark: boolean;
+  accentColor: string;
+  borderColor?: string;
+}) {
+  const actionUrl = project.liveUrl || project.previewUrl;
+
+  return (
+    <Card
+      variant="outlined"
+      sx={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        borderRadius: '12px',
+        bgcolor: 'background.paper',
+        borderColor: borderColor || (isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)'),
+        transition: 'transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease',
+        '&:hover': {
+          transform: 'translateY(-3px)',
+          borderColor: accentColor,
+          boxShadow: `0 10px 26px -10px ${accentColor}33`,
+        },
+      }}
+    >
+      <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', p: 2.25, textAlign: { xs: 'center', sm: 'left' } }}>
+        {/* CATEGORY & STATUS BADGES */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 0.75,
+            mb: 1,
+            justifyContent: { xs: 'center', sm: 'flex-start' },
+            alignItems: 'center',
+          }}
+        >
+          <Chip
+            label={project.category}
+            size="small"
+            sx={{
+              bgcolor: `${accentColor}22`,
+              color: accentColor,
+              fontWeight: 700,
+              fontSize: '0.68rem',
+            }}
+          />
+          {project.statusBadge && (
+            <Chip
+              label={project.statusBadge === 'Live' ? '● Live' : '◐ Vercel Preview'}
+              size="small"
+              sx={{
+                bgcolor:
+                  project.statusBadge === 'Live'
+                    ? 'rgba(34, 197, 94, 0.15)'
+                    : 'rgba(245, 158, 11, 0.15)',
+                color: project.statusBadge === 'Live' ? '#22c55e' : '#f59e0b',
+                fontWeight: 700,
+                fontSize: '0.68rem',
+              }}
+            />
+          )}
+        </Box>
+
+        <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 0.5, color: 'text.primary', fontSize: '0.98rem' }}>
+          {project.title}
+        </Typography>
+
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5, lineHeight: 1.5, fontSize: '0.83rem' }}>
+          {project.description}
+        </Typography>
+
+        {/* TECH CHIPS */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 0.5,
+            mb: 1.5,
+            justifyContent: { xs: 'center', sm: 'flex-start' },
+          }}
+        >
+          {project.tech.map((t) => (
+            <Chip
+              key={t}
+              label={t}
+              size="small"
+              sx={{
+                bgcolor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)',
+                color: 'text.primary',
+                fontSize: '0.68rem',
+                fontWeight: 500,
+              }}
+            />
+          ))}
+        </Box>
+
+        {/* ARCHITECTURE ACCORDION */}
+        <Accordion
+          variant="outlined"
+          disableGutters
+          sx={{
+            bgcolor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.02)',
+            borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
+            borderRadius: '6px !important',
+            mb: actionUrl || project.githubUrl ? 1.5 : 0,
+            mt: 'auto',
+            textAlign: 'left',
+            '&:before': { display: 'none' },
+          }}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon sx={{ color: 'text.secondary', fontSize: '1rem' }} />}
+            sx={{ minHeight: '34px', py: 0 }}
+          >
+            <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, fontSize: '0.72rem' }}>
+              ARCHITECTURE &amp; SOLUTION
+            </Typography>
+          </AccordionSummary>
+          <AccordionDetails sx={{ pt: 0, pb: 1.25 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0.5, display: 'block', lineHeight: 1.45, fontSize: '0.75rem' }}>
+              <strong>Challenge:</strong> {project.challenge}
+            </Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', lineHeight: 1.45, fontSize: '0.75rem' }}>
+              <strong>Solution:</strong> {project.solution}
+            </Typography>
+          </AccordionDetails>
+        </Accordion>
+
+        {/* ACTION LINKS */}
+        {(actionUrl || project.githubUrl) && (
+          <Box
+            sx={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 1,
+              justifyContent: { xs: 'center', sm: 'flex-start' },
+            }}
+          >
+            {actionUrl && (
+              <Button
+                variant={project.liveUrl ? 'contained' : 'outlined'}
+                size="small"
+                endIcon={<OpenInNewIcon sx={{ fontSize: '0.85rem !important' }} />}
+                component="a"
+                href={actionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{
+                  ...(project.liveUrl
+                    ? {
+                        bgcolor: '#3b82f6',
+                        color: '#ffffff',
+                        '&:hover': { bgcolor: '#2563eb' },
+                      }
+                    : {
+                        color: '#f59e0b',
+                        borderColor: 'rgba(245, 158, 11, 0.45)',
+                        '&:hover': { bgcolor: 'rgba(245, 158, 11, 0.1)' },
+                      }),
+                  textTransform: 'none',
+                  borderRadius: '6px',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  py: 0.45,
+                  px: 1.25,
+                }}
+              >
+                {project.liveUrl ? 'Live Site' : 'Live Preview'}
+              </Button>
+            )}
+
+            {project.githubUrl && (
+              <Button
+                variant="outlined"
+                size="small"
+                startIcon={<GitHubIcon />}
+                component="a"
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{
+                  color: '#10b981',
+                  borderColor: 'rgba(16, 185, 129, 0.4)',
+                  textTransform: 'none',
+                  borderRadius: '6px',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  py: 0.45,
+                  px: 1.25,
+                  '&:hover': { bgcolor: 'rgba(16, 185, 129, 0.08)' },
+                }}
+              >
+                Source Code
+              </Button>
+            )}
+          </Box>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// --- MAIN PAGE CONTENT ---
 function PortfolioPageContent() {
   const [activeTab, setActiveTab] = useState('about');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { mode, toggleColorMode } = useColorMode();
 
   const isDark = mode === 'dark';
+
+  // Sync active navigation item with scroll position
+  useEffect(() => {
+    const sectionIds = ['about', 'skills', 'experience', 'projects', 'contact'];
+    const observers: IntersectionObserver[] = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveTab(id);
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0.1 }
+      );
+
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => observers.forEach((obs) => obs.disconnect());
+  }, []);
 
   const scrollToSection = (id: string) => {
     setActiveTab(id);
@@ -208,10 +566,13 @@ function PortfolioPageContent() {
   };
 
   const openWhatsApp = () => {
-    window.open('https://wa.me/919633134324?text=Hi%20Akhil,%20I%20reviewed%20your%20portfolio!', '_blank', 'noopener,noreferrer');
+    window.open(
+      'https://wa.me/919633134324?text=Hi%20Akhil,%20I%20reviewed%20your%20portfolio!',
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
-  // UPDATED LINKEDIN URL
   const openLinkedIn = () => {
     window.open('https://www.linkedin.com/in/akhil-ramesh-a0270648', '_blank', 'noopener,noreferrer');
   };
@@ -229,17 +590,10 @@ function PortfolioPageContent() {
         pb: 12,
         position: 'relative',
         transition: 'background-color 0.3s ease, color 0.3s ease',
-        // MOBILE FADE-IN ANIMATION
-        animation: 'fadeInMobile 0.8s ease-in-out',
-        '@keyframes fadeInMobile': {
-          '0%': {
-            opacity: 0,
-            transform: 'translateY(10px)',
-          },
-          '100%': {
-            opacity: 1,
-            transform: 'translateY(0)',
-          },
+        animation: 'fadeInPage 0.6s ease-in-out',
+        '@keyframes fadeInPage': {
+          '0%': { opacity: 0, transform: 'translateY(8px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' },
         },
       }}
     >
@@ -334,20 +688,37 @@ function PortfolioPageContent() {
         }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-          <Typography variant="subtitle1" sx={{ fontWeight: 900, color: '#3b82f6' }}>Navigation</Typography>
-          <IconButton onClick={() => setMobileMenuOpen(false)} sx={{ color: 'text.primary', p: 0.5 }} aria-label="Close Navigation Menu">
+          <Typography variant="subtitle1" sx={{ fontWeight: 900, color: '#3b82f6' }}>
+            Navigation
+          </Typography>
+          <IconButton
+            onClick={() => setMobileMenuOpen(false)}
+            sx={{ color: 'text.primary', p: 0.5 }}
+            aria-label="Close Navigation Menu"
+          >
             <CloseIcon fontSize="small" />
           </IconButton>
         </Box>
         <List dense>
           {['about', 'skills', 'experience', 'projects', 'contact'].map((section) => (
             <ListItem key={section} disablePadding sx={{ mb: 0.5 }}>
-              <ListItemButton onClick={() => scrollToSection(section)} sx={{ borderRadius: '6px', py: 1, '&:hover': { bgcolor: 'rgba(59, 130, 246, 0.15)' } }}>
+              <ListItemButton
+                onClick={() => scrollToSection(section)}
+                sx={{
+                  borderRadius: '6px',
+                  py: 1,
+                  '&:hover': { bgcolor: 'rgba(59, 130, 246, 0.15)' },
+                }}
+              >
                 <ListItemText
                   primary={section === 'about' ? 'About Me' : section.charAt(0).toUpperCase() + section.slice(1)}
                   slotProps={{
                     primary: {
-                      sx: { fontWeight: 700, fontSize: '0.95rem', color: activeTab === section ? '#3b82f6' : 'text.primary' },
+                      sx: {
+                        fontWeight: 700,
+                        fontSize: '0.95rem',
+                        color: activeTab === section ? '#3b82f6' : 'text.primary',
+                      },
                     },
                   }}
                 />
@@ -359,9 +730,8 @@ function PortfolioPageContent() {
 
       {/* MAIN CONTAINER */}
       <Box component="main" sx={{ maxWidth: '1200px', mx: 'auto', px: { xs: 2, sm: 3, md: 6 }, pt: 3 }}>
-        
         {/* HERO SECTION */}
-        <Box id="about" component="section" sx={{ pb: 3 }}>
+        <Box id="about" component="section" sx={{ pb: 3, scrollMarginTop: { xs: 76, md: 84 } }}>
           <Paper
             elevation={0}
             sx={{
@@ -378,6 +748,7 @@ function PortfolioPageContent() {
               <Chip
                 icon={
                   <Box
+                    aria-hidden="true"
                     sx={{
                       width: 8,
                       height: 8,
@@ -406,33 +777,31 @@ function PortfolioPageContent() {
               />
             </Box>
 
-            <Typography 
-              variant="h4" 
-              component="h1" 
-              sx={{ 
-                color: 'text.primary', 
-                fontSize: { xs: '1.25rem', sm: '1.6rem', md: '1.85rem' }, 
-                lineHeight: 1.4, 
-                mb: 2.5, 
+            <Typography
+              variant="h4"
+              component="h1"
+              sx={{
+                color: 'text.primary',
+                fontSize: { xs: '1.25rem', sm: '1.6rem', md: '1.85rem' },
+                lineHeight: 1.4,
+                mb: 2.5,
                 maxWidth: '960px',
                 fontWeight: 700,
                 mx: { xs: 'auto', sm: 0 },
               }}
             >
-              I&apos;m Akhil Ramesh K, a Senior Full Stack Engineer & Team Lead with 10+ years of experience building scalable web applications using Next.js, React, Node.js, TypeScript, and MongoDB.
+              I&apos;m Akhil Ramesh K, a Senior Full Stack Engineer &amp; Team Lead with 10+ years of experience building scalable web applications using Next.js, React, Node.js, TypeScript, and MongoDB.
             </Typography>
 
             {/* ACTION BUTTONS BAR */}
-            <Box 
-              sx={{ 
-                display: 'flex', 
-                flexWrap: 'nowrap', 
-                gap: { xs: 0.75, sm: 1 }, 
-                mb: 3, 
-                alignItems: 'center', 
+            <Box
+              sx={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: { xs: 0.85, sm: 1 },
+                mb: 3,
+                alignItems: 'center',
                 justifyContent: { xs: 'center', sm: 'flex-start' },
-                overflowX: 'auto',
-                py: 0.5,
               }}
             >
               <Button
@@ -444,8 +813,8 @@ function PortfolioPageContent() {
                 sx={{
                   borderRadius: '8px',
                   py: 0.8,
-                  px: { xs: 1, sm: 2 },
-                  minWidth: { xs: '38px', sm: 'auto' },
+                  px: { xs: 1.2, sm: 2 },
+                  minWidth: { xs: '40px', sm: 'auto' },
                   fontWeight: 700,
                   fontSize: '0.825rem',
                   textTransform: 'none',
@@ -454,7 +823,9 @@ function PortfolioPageContent() {
                   '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 }, ml: { xs: 0, sm: -0.5 } },
                 }}
               >
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>WhatsApp</Box>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                  WhatsApp
+                </Box>
               </Button>
 
               <Button
@@ -466,8 +837,8 @@ function PortfolioPageContent() {
                 sx={{
                   borderRadius: '8px',
                   py: 0.8,
-                  px: { xs: 1, sm: 2 },
-                  minWidth: { xs: '38px', sm: 'auto' },
+                  px: { xs: 1.2, sm: 2 },
+                  minWidth: { xs: '40px', sm: 'auto' },
                   fontWeight: 700,
                   fontSize: '0.825rem',
                   textTransform: 'none',
@@ -477,7 +848,9 @@ function PortfolioPageContent() {
                   '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 }, ml: { xs: 0, sm: -0.5 } },
                 }}
               >
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>LinkedIn</Box>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                  LinkedIn
+                </Box>
               </Button>
 
               <Button
@@ -489,8 +862,8 @@ function PortfolioPageContent() {
                 sx={{
                   borderRadius: '8px',
                   py: 0.8,
-                  px: { xs: 1, sm: 2 },
-                  minWidth: { xs: '38px', sm: 'auto' },
+                  px: { xs: 1.2, sm: 2 },
+                  minWidth: { xs: '40px', sm: 'auto' },
                   fontWeight: 700,
                   fontSize: '0.825rem',
                   textTransform: 'none',
@@ -500,7 +873,9 @@ function PortfolioPageContent() {
                   '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 }, ml: { xs: 0, sm: -0.5 } },
                 }}
               >
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>GitHub</Box>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                  GitHub
+                </Box>
               </Button>
 
               <Button
@@ -513,8 +888,8 @@ function PortfolioPageContent() {
                 sx={{
                   borderRadius: '8px',
                   py: 0.8,
-                  px: { xs: 1, sm: 2 },
-                  minWidth: { xs: '38px', sm: 'auto' },
+                  px: { xs: 1.2, sm: 2 },
+                  minWidth: { xs: '40px', sm: 'auto' },
                   fontWeight: 700,
                   fontSize: '0.825rem',
                   textTransform: 'none',
@@ -524,7 +899,9 @@ function PortfolioPageContent() {
                   '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 }, ml: { xs: 0, sm: -0.5 } },
                 }}
               >
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Email</Box>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                  Email
+                </Box>
               </Button>
 
               <Button
@@ -537,8 +914,8 @@ function PortfolioPageContent() {
                 sx={{
                   borderRadius: '8px',
                   py: 0.8,
-                  px: { xs: 1, sm: 2 },
-                  minWidth: { xs: '38px', sm: 'auto' },
+                  px: { xs: 1.2, sm: 2 },
+                  minWidth: { xs: '40px', sm: 'auto' },
                   fontWeight: 700,
                   fontSize: '0.825rem',
                   textTransform: 'none',
@@ -548,7 +925,9 @@ function PortfolioPageContent() {
                   '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 }, ml: { xs: 0, sm: -0.5 } },
                 }}
               >
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>+91 96331 34324</Box>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                  +91 96331 34324
+                </Box>
               </Button>
 
               <Button
@@ -563,37 +942,59 @@ function PortfolioPageContent() {
                 sx={{
                   borderRadius: '8px',
                   py: 0.8,
-                  px: { xs: 1, sm: 2 },
-                  minWidth: { xs: '38px', sm: 'auto' },
+                  px: { xs: 1.4, sm: 2 },
                   fontWeight: 700,
                   fontSize: '0.825rem',
                   textTransform: 'none',
                   bgcolor: '#3b82f6',
                   '&:hover': { bgcolor: '#2563eb' },
-                  '& .MuiButton-startIcon': { mr: { xs: 0, sm: 1 }, ml: { xs: 0, sm: -0.5 } },
                 }}
               >
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Resume</Box>
+                Resume
               </Button>
             </Box>
 
             {/* METRICS GRID */}
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' }, gap: 2, pt: 2, borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0, 0, 0, 0.08)' }}>
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' },
+                gap: 2,
+                pt: 2,
+                borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0, 0, 0, 0.08)',
+              }}
+            >
               <Box>
-                <Typography variant="h5" sx={{ color: '#3b82f6', fontWeight: 900, lineHeight: 1.1 }}>10+</Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, mt: 0.5 }}>Years Experience</Typography>
+                <Typography variant="h5" sx={{ color: '#3b82f6', fontWeight: 900, lineHeight: 1.1 }}>
+                  10+
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, mt: 0.5 }}>
+                  Years Experience
+                </Typography>
               </Box>
               <Box>
-                <Typography variant="h5" sx={{ color: '#10b981', fontWeight: 900, lineHeight: 1.1 }}>40%</Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, mt: 0.5 }}>Core Web Vitals Gain</Typography>
+                <Typography variant="h5" sx={{ color: '#10b981', fontWeight: 900, lineHeight: 1.1 }}>
+                  40%
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, mt: 0.5 }}>
+                  Core Web Vitals Gain
+                </Typography>
               </Box>
               <Box>
-                <Typography variant="h5" sx={{ color: '#a855f7', fontWeight: 900, lineHeight: 1.1 }}>5+ Devs</Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, mt: 0.5 }}>Cross-Functional Lead</Typography>
+                <Typography variant="h5" sx={{ color: '#a855f7', fontWeight: 900, lineHeight: 1.1 }}>
+                  5+ Devs
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, mt: 0.5 }}>
+                  Cross-Functional Lead
+                </Typography>
               </Box>
               <Box>
-                <Typography variant="h5" sx={{ color: '#f59e0b', fontWeight: 900, lineHeight: 1.1 }}>35%</Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, mt: 0.5 }}>API Latency Reduction</Typography>
+                <Typography variant="h5" sx={{ color: '#f59e0b', fontWeight: 900, lineHeight: 1.1 }}>
+                  35%
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500, mt: 0.5 }}>
+                  API Latency Reduction
+                </Typography>
               </Box>
             </Box>
           </Paper>
@@ -611,7 +1012,15 @@ function PortfolioPageContent() {
               textAlign: { xs: 'center', sm: 'left' },
             }}
           >
-            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', sm: 'flex-start' }, gap: 1.25, mb: 1.5 }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: { xs: 'center', sm: 'flex-start' },
+                gap: 1.25,
+                mb: 1.5,
+              }}
+            >
               <Box
                 sx={{
                   width: 30,
@@ -628,7 +1037,7 @@ function PortfolioPageContent() {
                 <PersonIcon fontSize="small" />
               </Box>
               <Typography variant="h6" component="h2" sx={{ fontWeight: 800, color: 'text.primary', m: 0 }}>
-                About Me & Leadership Philosophy
+                About Me &amp; Leadership Philosophy
               </Typography>
             </Box>
 
@@ -652,7 +1061,8 @@ function PortfolioPageContent() {
                 }}
               >
                 technical core skill sets and architecture stacks below
-              </Box>.
+              </Box>
+              .
             </Typography>
           </Paper>
         </Box>
@@ -660,14 +1070,29 @@ function PortfolioPageContent() {
         <Divider sx={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)', my: 2 }} />
 
         {/* SKILLS SECTION */}
-        <Box id="skills" component="section" sx={{ py: 2 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', sm: 'flex-start' }, gap: 1, mb: 0.5 }}>
+        <Box id="skills" component="section" sx={{ py: 2, scrollMarginTop: { xs: 76, md: 84 } }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: { xs: 'center', sm: 'flex-start' },
+              gap: 1,
+              mb: 0.5,
+            }}
+          >
             <CodeIcon sx={{ color: '#3b82f6', fontSize: '1rem' }} />
-            <Typography variant="caption" sx={{ fontFamily: 'monospace', color: '#3b82f6', letterSpacing: 1.2, fontWeight: 700, fontSize: '0.75rem' }}>
+            <Typography
+              variant="caption"
+              sx={{ fontFamily: 'monospace', color: '#3b82f6', letterSpacing: 1.2, fontWeight: 700, fontSize: '0.75rem' }}
+            >
               COMPREHENSIVE TECH STACK
             </Typography>
           </Box>
-          <Typography variant="h5" component="h2" sx={{ fontWeight: 900, mb: 2, color: 'text.primary', textAlign: { xs: 'center', sm: 'left' } }}>
+          <Typography
+            variant="h5"
+            component="h2"
+            sx={{ fontWeight: 900, mb: 2, color: 'text.primary', textAlign: { xs: 'center', sm: 'left' } }}
+          >
             Core Skill Sets
           </Typography>
 
@@ -691,8 +1116,24 @@ function PortfolioPageContent() {
                   },
                 }}
               >
-                <CardContent sx={{ p: 2, display: 'flex', flexDirection: 'column', flexGrow: 1, textAlign: { xs: 'center', sm: 'left' } }}>
-                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', sm: 'flex-start' }, gap: 1, mb: 1.5 }}>
+                <CardContent
+                  sx={{
+                    p: 2,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    flexGrow: 1,
+                    textAlign: { xs: 'center', sm: 'left' },
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: { xs: 'center', sm: 'flex-start' },
+                      gap: 1,
+                      mb: 1.5,
+                    }}
+                  >
                     <Box
                       sx={{
                         width: 28,
@@ -713,7 +1154,15 @@ function PortfolioPageContent() {
                     </Typography>
                   </Box>
 
-                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mt: 'auto', justifyContent: { xs: 'center', sm: 'flex-start' } }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: 0.75,
+                      mt: 'auto',
+                      justifyContent: { xs: 'center', sm: 'flex-start' },
+                    }}
+                  >
                     {cat.skills.map((skill, sIdx) => (
                       <Chip
                         key={sIdx}
@@ -739,14 +1188,29 @@ function PortfolioPageContent() {
         <Divider sx={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)', my: 2 }} />
 
         {/* WORK EXPERIENCE */}
-        <Box id="experience" component="section" sx={{ py: 2 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', sm: 'flex-start' }, gap: 1, mb: 0.5 }}>
+        <Box id="experience" component="section" sx={{ py: 2, scrollMarginTop: { xs: 76, md: 84 } }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: { xs: 'center', sm: 'flex-start' },
+              gap: 1,
+              mb: 0.5,
+            }}
+          >
             <WorkIcon sx={{ color: '#a855f7', fontSize: '1rem' }} />
-            <Typography variant="caption" sx={{ fontFamily: 'monospace', color: '#a855f7', letterSpacing: 1.2, fontWeight: 700, fontSize: '0.75rem' }}>
+            <Typography
+              variant="caption"
+              sx={{ fontFamily: 'monospace', color: '#a855f7', letterSpacing: 1.2, fontWeight: 700, fontSize: '0.75rem' }}
+            >
               CAREER TRACK
             </Typography>
           </Box>
-          <Typography variant="h5" component="h2" sx={{ fontWeight: 900, mb: 2, color: 'text.primary', textAlign: { xs: 'center', sm: 'left' } }}>
+          <Typography
+            variant="h5"
+            component="h2"
+            sx={{ fontWeight: 900, mb: 2, color: 'text.primary', textAlign: { xs: 'center', sm: 'left' } }}
+          >
             Professional Work Experience
           </Typography>
 
@@ -762,19 +1226,52 @@ function PortfolioPageContent() {
                   borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
                 }}
               >
-                <CardContent sx={{ p: 2 }}>
-                  <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'space-between', alignItems: { xs: 'center', sm: 'flex-start' }, mb: 0.5, gap: 1 }}>
-                    <Typography variant="subtitle1" sx={{ color: 'text.primary', fontWeight: 800, fontSize: '0.95rem', textAlign: { xs: 'center', sm: 'left' } }}>{exp.role}</Typography>
-                    <Chip label={exp.period} size="small" variant="outlined" sx={{ color: '#3b82f6', borderColor: 'rgba(59, 130, 246, 0.3)', fontSize: '0.65rem', whiteSpace: 'nowrap' }} />
+                <CardContent sx={{ p: 2.25 }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      flexDirection: { xs: 'column', sm: 'row' },
+                      justifyContent: 'space-between',
+                      alignItems: { xs: 'center', sm: 'flex-start' },
+                      mb: 0.5,
+                      gap: 1,
+                    }}
+                  >
+                    <Typography
+                      variant="subtitle1"
+                      sx={{ color: 'text.primary', fontWeight: 800, fontSize: '0.95rem', textAlign: { xs: 'center', sm: 'left' } }}
+                    >
+                      {exp.role}
+                    </Typography>
+                    <Chip
+                      label={exp.period}
+                      size="small"
+                      variant="outlined"
+                      sx={{ color: '#3b82f6', borderColor: 'rgba(59, 130, 246, 0.3)', fontSize: '0.68rem', whiteSpace: 'nowrap' }}
+                    />
                   </Box>
-                  <Typography variant="body2" sx={{ color: '#0284c7', fontWeight: 700, mb: 1, textAlign: { xs: 'center', sm: 'left' } }}>{exp.company}</Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5, lineHeight: 1.5, fontSize: '0.825rem', textAlign: { xs: 'center', sm: 'left' } }}>{exp.description}</Typography>
+                  <Typography
+                    variant="body2"
+                    sx={{ color: '#0284c7', fontWeight: 700, mb: 1, textAlign: { xs: 'center', sm: 'left' } }}
+                  >
+                    {exp.company}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    sx={{ color: 'text.secondary', mb: 1.5, lineHeight: 1.5, fontSize: '0.825rem', textAlign: { xs: 'center', sm: 'left' } }}
+                  >
+                    {exp.description}
+                  </Typography>
 
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
                     {exp.achievements.map((ach, i) => (
                       <Box key={i} sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
-                        <Typography variant="caption" sx={{ color: '#10b981', fontWeight: 'bold', fontSize: '0.8rem' }}>✓</Typography>
-                        <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.4, fontSize: '0.78rem' }}>{ach}</Typography>
+                        <Typography variant="caption" sx={{ color: '#10b981', fontWeight: 'bold', fontSize: '0.8rem' }}>
+                          ✓
+                        </Typography>
+                        <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.45, fontSize: '0.78rem' }}>
+                          {ach}
+                        </Typography>
                       </Box>
                     ))}
                   </Box>
@@ -787,118 +1284,77 @@ function PortfolioPageContent() {
         <Divider sx={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)', my: 2 }} />
 
         {/* PROJECTS SECTION */}
-        <Box id="projects" component="section" sx={{ py: 2 }}>
-          <Box sx={{ mb: 3 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', sm: 'flex-start' }, gap: 1, mb: 0.5 }}>
+        <Box id="projects" component="section" sx={{ py: 2, scrollMarginTop: { xs: 76, md: 84 } }}>
+          {/* CLIENT & ENTERPRISE DELIVERABLES */}
+          <Box sx={{ mb: 4 }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: { xs: 'center', sm: 'flex-start' },
+                gap: 1,
+                mb: 0.5,
+              }}
+            >
               <StorageIcon sx={{ color: '#a855f7', fontSize: '1rem' }} />
-              <Typography variant="caption" sx={{ fontFamily: 'monospace', color: '#a855f7', letterSpacing: 1.2, fontWeight: 700, fontSize: '0.75rem' }}>
-                CLIENT & ENTERPRISE DELIVERABLES
+              <Typography
+                variant="caption"
+                sx={{ fontFamily: 'monospace', color: '#a855f7', letterSpacing: 1.2, fontWeight: 700, fontSize: '0.75rem' }}
+              >
+                CLIENT &amp; ENTERPRISE DELIVERABLES
               </Typography>
             </Box>
-            <Typography variant="h5" component="h2" sx={{ fontWeight: 900, mb: 2, color: 'text.primary', textAlign: { xs: 'center', sm: 'left' } }}>
+            <Typography
+              variant="h5"
+              component="h2"
+              sx={{ fontWeight: 900, mb: 2, color: 'text.primary', textAlign: { xs: 'center', sm: 'left' } }}
+            >
               Main Production Projects
             </Typography>
 
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
               {mainEnterpriseProjects.map((project) => (
-                <Card
-                  key={project.id}
-                  variant="outlined"
-                  sx={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    borderRadius: '12px',
-                    bgcolor: 'background.paper',
-                    borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
-                  }}
-                >
-                  <CardContent sx={{ flexGrow: 1, p: 2, textAlign: { xs: 'center', sm: 'left' } }}>
-                    <Chip label={project.category} size="small" sx={{ bgcolor: 'rgba(168, 85, 247, 0.15)', color: '#a855f7', fontWeight: 700, mb: 1, fontSize: '0.68rem' }} />
-                    <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 0.5, color: 'text.primary', fontSize: '0.95rem' }}>{project.title}</Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5, lineHeight: 1.4, fontSize: '0.825rem' }}>{project.description}</Typography>
-
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1.5, justifyContent: { xs: 'center', sm: 'flex-start' } }}>
-                      {project.tech.map((t) => (
-                        <Chip key={t} label={t} size="small" sx={{ bgcolor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', color: 'text.primary', fontSize: '0.68rem' }} />
-                      ))}
-                    </Box>
-
-                    <Accordion variant="outlined" disableGutters sx={{ bgcolor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.02)', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)', borderRadius: '6px !important', textAlign: 'left', '&:before': { display: 'none' } }}>
-                      <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: 'text.secondary', fontSize: '1rem' }} />} sx={{ minHeight: '32px', py: 0 }}>
-                        <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 'bold', fontSize: '0.725rem' }}>ARCHITECTURE & SOLUTION</Typography>
-                      </AccordionSummary>
-                      <AccordionDetails sx={{ pt: 0, pb: 1 }}>
-                        <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0.5, display: 'block', lineHeight: 1.4, fontSize: '0.75rem' }}><strong>Challenge:</strong> {project.challenge}</Typography>
-                        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', lineHeight: 1.4, fontSize: '0.75rem' }}><strong>Solution:</strong> {project.solution}</Typography>
-                      </AccordionDetails>
-                    </Accordion>
-                  </CardContent>
-                </Card>
+                <ProjectCard key={project.id} project={project} isDark={isDark} accentColor="#a855f7" />
               ))}
             </Box>
           </Box>
 
+          {/* WEB PLATFORMS, ONGOING & SIDE PROJECTS */}
           <Box sx={{ mt: 3 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', sm: 'flex-start' }, gap: 1, mb: 0.5 }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: { xs: 'center', sm: 'flex-start' },
+                gap: 1,
+                mb: 0.5,
+              }}
+            >
               <DynamicFeedIcon sx={{ color: '#10b981', fontSize: '1rem' }} />
-              <Typography variant="caption" sx={{ fontFamily: 'monospace', color: '#10b981', letterSpacing: 1.2, fontWeight: 700, fontSize: '0.75rem' }}>
-                INDEPENDENT DEVELOPMENT
+              <Typography
+                variant="caption"
+                sx={{ fontFamily: 'monospace', color: '#10b981', letterSpacing: 1.2, fontWeight: 700, fontSize: '0.75rem' }}
+              >
+                LIVE PLATFORMS &amp; RECENT BUILDS
               </Typography>
             </Box>
-            <Typography variant="h5" component="h2" sx={{ fontWeight: 900, mb: 2, color: 'text.primary', textAlign: { xs: 'center', sm: 'left' } }}>
-              Personal & Side Projects
+            <Typography
+              variant="h5"
+              component="h2"
+              sx={{ fontWeight: 900, mb: 2, color: 'text.primary', textAlign: { xs: 'center', sm: 'left' } }}
+            >
+              Featured Web Applications &amp; Side Projects
             </Typography>
 
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
               {personalProjects.map((project) => (
-                <Card
+                <ProjectCard
                   key={project.id}
-                  variant="outlined"
-                  sx={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    borderRadius: '12px',
-                    bgcolor: 'background.paper',
-                    borderColor: 'rgba(16, 185, 129, 0.3)',
-                  }}
-                >
-                  <CardContent sx={{ flexGrow: 1, p: 2, textAlign: { xs: 'center', sm: 'left' } }}>
-                    <Chip label={project.category} size="small" sx={{ bgcolor: 'rgba(16, 185, 129, 0.15)', color: '#10b981', fontWeight: 700, mb: 1, fontSize: '0.68rem' }} />
-                    <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 0.5, color: 'text.primary', fontSize: '0.95rem' }}>{project.title}</Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5, lineHeight: 1.4, fontSize: '0.825rem' }}>{project.description}</Typography>
-
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1.5, justifyContent: { xs: 'center', sm: 'flex-start' } }}>
-                      {project.tech.map((t) => (
-                        <Chip key={t} label={t} size="small" sx={{ bgcolor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)', color: 'text.primary', fontSize: '0.68rem' }} />
-                      ))}
-                    </Box>
-
-                    <Accordion variant="outlined" disableGutters sx={{ bgcolor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.02)', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)', borderRadius: '6px !important', mb: 1.5, textAlign: 'left', '&:before': { display: 'none' } }}>
-                      <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: 'text.secondary', fontSize: '1rem' }} />} sx={{ minHeight: '32px', py: 0 }}>
-                        <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 'bold', fontSize: '0.725rem' }}>ARCHITECTURE & SOLUTION</Typography>
-                      </AccordionSummary>
-                      <AccordionDetails sx={{ pt: 0, pb: 1 }}>
-                        <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0.5, display: 'block', lineHeight: 1.4, fontSize: '0.75rem' }}><strong>Challenge:</strong> {project.challenge}</Typography>
-                        <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', lineHeight: 1.4, fontSize: '0.75rem' }}><strong>Solution:</strong> {project.solution}</Typography>
-                      </AccordionDetails>
-                    </Accordion>
-
-                    <Button
-                      variant="outlined"
-                      size="small"
-                      startIcon={<GitHubIcon />}
-                      component="a"
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      sx={{ color: '#10b981', borderColor: 'rgba(16, 185, 129, 0.4)', textTransform: 'none', borderRadius: '6px', fontSize: '0.75rem', py: 0.4, px: 1.2 }}
-                    >
-                      Source Code
-                    </Button>
-                  </CardContent>
-                </Card>
+                  project={project}
+                  isDark={isDark}
+                  accentColor="#10b981"
+                  borderColor="rgba(16, 185, 129, 0.25)"
+                />
               ))}
             </Box>
           </Box>
@@ -907,7 +1363,7 @@ function PortfolioPageContent() {
         <Divider sx={{ borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)', my: 2 }} />
 
         {/* FOOTER CONTACT SECTION */}
-        <Box id="contact" component="section" sx={{ py: 2 }}>
+        <Box id="contact" component="section" sx={{ py: 2, scrollMarginTop: { xs: 76, md: 84 } }}>
           <Paper
             elevation={0}
             sx={{
@@ -932,7 +1388,16 @@ function PortfolioPageContent() {
                 onClick={openWhatsApp}
                 aria-label="Chat on WhatsApp"
                 startIcon={<WhatsAppIcon />}
-                sx={{ borderRadius: '8px', py: 0.8, px: 2, fontWeight: 700, fontSize: '0.825rem', textTransform: 'none', bgcolor: '#22c55e', '&:hover': { bgcolor: '#16a34a' } }}
+                sx={{
+                  borderRadius: '8px',
+                  py: 0.8,
+                  px: 2,
+                  fontWeight: 700,
+                  fontSize: '0.825rem',
+                  textTransform: 'none',
+                  bgcolor: '#22c55e',
+                  '&:hover': { bgcolor: '#16a34a' },
+                }}
               >
                 WhatsApp
               </Button>
@@ -943,7 +1408,16 @@ function PortfolioPageContent() {
                 onClick={openLinkedIn}
                 aria-label="LinkedIn Profile"
                 startIcon={<LinkedInIcon />}
-                sx={{ borderRadius: '8px', py: 0.8, px: 2, fontWeight: 700, fontSize: '0.825rem', textTransform: 'none', color: '#0a66c2', borderColor: 'rgba(10, 102, 194, 0.4)' }}
+                sx={{
+                  borderRadius: '8px',
+                  py: 0.8,
+                  px: 2,
+                  fontWeight: 700,
+                  fontSize: '0.825rem',
+                  textTransform: 'none',
+                  color: '#0a66c2',
+                  borderColor: 'rgba(10, 102, 194, 0.4)',
+                }}
               >
                 LinkedIn
               </Button>
@@ -954,7 +1428,16 @@ function PortfolioPageContent() {
                 onClick={openGitHub}
                 aria-label="GitHub Profile"
                 startIcon={<GitHubIcon />}
-                sx={{ borderRadius: '8px', py: 0.8, px: 2, fontWeight: 700, fontSize: '0.825rem', textTransform: 'none', color: 'text.primary', borderColor: isDark ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.2)' }}
+                sx={{
+                  borderRadius: '8px',
+                  py: 0.8,
+                  px: 2,
+                  fontWeight: 700,
+                  fontSize: '0.825rem',
+                  textTransform: 'none',
+                  color: 'text.primary',
+                  borderColor: isDark ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.2)',
+                }}
               >
                 GitHub
               </Button>
@@ -966,7 +1449,16 @@ function PortfolioPageContent() {
                 href="mailto:akhilrameshk@gmail.com"
                 aria-label="Email Address"
                 startIcon={<EmailIcon />}
-                sx={{ borderRadius: '8px', py: 0.8, px: 2, fontWeight: 700, fontSize: '0.825rem', textTransform: 'none', color: 'text.primary', borderColor: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)' }}
+                sx={{
+                  borderRadius: '8px',
+                  py: 0.8,
+                  px: 2,
+                  fontWeight: 700,
+                  fontSize: '0.825rem',
+                  textTransform: 'none',
+                  color: 'text.primary',
+                  borderColor: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
+                }}
               >
                 Email
               </Button>
@@ -978,7 +1470,16 @@ function PortfolioPageContent() {
                 href="tel:+919633134324"
                 aria-label="Call Phone Number"
                 startIcon={<PhoneIcon />}
-                sx={{ borderRadius: '8px', py: 0.8, px: 2, fontWeight: 700, fontSize: '0.825rem', textTransform: 'none', color: '#10b981', borderColor: 'rgba(16, 185, 129, 0.4)' }}
+                sx={{
+                  borderRadius: '8px',
+                  py: 0.8,
+                  px: 2,
+                  fontWeight: 700,
+                  fontSize: '0.825rem',
+                  textTransform: 'none',
+                  color: '#10b981',
+                  borderColor: 'rgba(16, 185, 129, 0.4)',
+                }}
               >
                 +91 96331 34324
               </Button>
@@ -1069,24 +1570,18 @@ function PortfolioPageContent() {
           </IconButton>
         </Tooltip>
       </Box>
-
     </Box>
   );
 }
 
 // --- ROOT WRAPPER PROVIDING THEME AND COLOR MODE ---
 export default function PortfolioPage() {
-  // DEFAULT STATE INITIALIZED TO DARK MODE
   const [mode, setMode] = useState<'light' | 'dark'>('dark');
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     const savedMode = localStorage.getItem('portfolioThemeMode') as 'light' | 'dark' | null;
     if (savedMode) {
       setMode(savedMode);
-    } else {
-      setMode('dark');
     }
   }, []);
 
@@ -1122,11 +1617,6 @@ export default function PortfolioPage() {
       }),
     [mode]
   );
-
-  // HYDRATION SAFETY CHECK
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <ColorModeContext.Provider value={colorMode}>
