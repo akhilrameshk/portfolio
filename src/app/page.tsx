@@ -116,14 +116,14 @@ export const skillCategories: SkillCategory[] = [
 
 export const workExperience: ExperienceItem[] = [
   {
-    role: 'Full Stack Developer',
+    role: 'Full Stack Lead / Full Stack Developer',
     company: 'Agnik Tech Solutions',
     period: 'Oct 2026 – Present',
     description:
-      'Developing custom full-stack web applications, tourism booking portals, and SEO-optimized business platforms using Next.js, React, TypeScript, and MongoDB.',
+      'Leading and building full-stack web applications, tourism booking portals, and SEO-optimized business platforms using Next.js, React, TypeScript, and MongoDB.',
     achievements: [
-      'Architected and deployed live production platforms with clean component systems, fast Core Web Vitals, and structured technical SEO.',
-      'Built end-to-end client workflows including admin management dashboards, booking/inquiry pipelines, and cloud deployments on Vercel.',
+      'Architected and delivered live production platforms with clean component systems, fast Core Web Vitals, and structured technical SEO.',
+      'Owned end-to-end technical execution including admin dashboards, booking/inquiry workflows, and Vercel cloud deployments.',
     ],
   },
   {
@@ -233,7 +233,7 @@ export const personalProjects: ProjectItem[] = [
     category: 'Web Application & SEO',
     statusBadge: 'Live',
     description:
-      'Full-stack web platform built with Next.js, TypeScript, and Material UI, focusing on fast page loads, responsive UI components, and search visibility.',
+      'Full-stack web platform built with Next.js, TypeScript, and Material UI, focusing on fast page loads, responsive UI components, and technical SEO.',
     tech: ['Next.js', 'React.js', 'TypeScript', 'Material UI', 'SEO', 'Vercel'],
     challenge:
       'Structuring service pages, Core Web Vitals optimization, and search engine indexing cleanly across devices.',
@@ -589,12 +589,7 @@ function PortfolioPageContent() {
         minHeight: '100vh',
         pb: 12,
         position: 'relative',
-        transition: 'background-color 0.3s ease, color 0.3s ease',
-        animation: 'fadeInPage 0.6s ease-in-out',
-        '@keyframes fadeInPage': {
-          '0%': { opacity: 0, transform: 'translateY(8px)' },
-          '100%': { opacity: 1, transform: 'translateY(0)' },
-        },
+        transition: 'background-color 0.25s ease, color 0.25s ease',
       }}
     >
       {/* HEADER / NAVBAR */}
@@ -604,7 +599,7 @@ function PortfolioPageContent() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          bgcolor: isDark ? 'rgba(11, 15, 25, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+          bgcolor: isDark ? 'rgba(11, 15, 25, 0.92)' : 'rgba(255, 255, 255, 0.92)',
           backdropFilter: 'blur(12px)',
           borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0, 0, 0, 0.08)',
           py: 1.5,
@@ -1106,7 +1101,7 @@ function PortfolioPageContent() {
                   borderRadius: '12px',
                   bgcolor: 'background.paper',
                   borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)',
-                  transition: 'all 0.3s ease-in-out',
+                  transition: 'all 0.25s ease-in-out',
                   display: 'flex',
                   flexDirection: 'column',
                   '&:hover': {
